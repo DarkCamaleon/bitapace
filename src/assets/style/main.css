@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+@import 'primeicons/primeicons.css';
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,199;1,199&display=swap');
+
+@import './base/template.css';
+
+@layer base {
+  :root {
+    font-family: 'Montserrat', Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light dark;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --sidebar-base-clr: #f7f7ff;
+    --sidebar-line-clr: #e6e6ef;
+    --sidebar-text-clr: #445267;
+    --sidebar-hover-clr: #f2f2f2;
+    --sidebar-accent-clr: #046cae;
+    --sidebar-secondary-text-clr: #b0b3c1;
+
+    .dark-mode {
+      --sidebar-base-clr: #11121a;
+      --sidebar-line-clr: #42434a;
+      --sidebar-hover-clr: #222533;
+      --sidebar-text-clr: #e6e6ef;
+      --sidebar-accent-clr: #046cae;
+      --sidebar-secondary-text-clr: #b0b3c1;
+    }
+
+    button {
+      cursor: pointer;
+      appearance: none;
+      border: none;
+      outline: none;
+      background: none;
+    }
+  }
+
+  #app {
+    display: flex;
+    main {
+      flex: 1 1 0;
+    }
+  }
+
+  body {
+    background-color: #e6e6ed;
+    .swal2-container {
+      z-index: 20000 !important;
+    }
+  }
+}
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme {
+  --color-sidebar-base: var(--sidebar-base-clr);
+  --color-sidebar-line: var(--sidebar-line-clr);
+  --color-sidebar-hover: var(--sidebar-hover-clr);
+  --color-sidebar-text: var(--sidebar-text-clr);
+  --color-sidebar-accent: var(--sidebar-accent-clr);
+  --color-sidebar-secondary-text: var(--sidebar-secondary-text-clr);
+}
